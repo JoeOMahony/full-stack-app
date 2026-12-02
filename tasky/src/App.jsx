@@ -7,15 +7,21 @@ import StartPage from "./pages/startPage";
 import ProfilePage from "./pages/profilePage";
 import AuthContextProvider from "./contexts/authContext";
 import ProtectedRoutes from "./protectedRoutes";
+import { ThemeProvider } from '@mui/material/styles';
+import myTheme from './theme';
+import CssBaseline from '@mui/material/CssBaseline';
+
 import './App.css';
 
 const App = () => {
   return (
-    <BrowserRouter>
-      <AuthContextProvider>
-        <Header />
-        <Routes>
-          <Route path="/" element={< StartPage />} />
+    <ThemeProvider theme={myTheme}>
+      <CssBaseline />
+      <BrowserRouter>
+        <AuthContextProvider>
+          <Header />
+          <Routes>
+            <Route path="/" element={< StartPage />} />
           <Route path="/login" element={< LoginPage />} />
           <Route path="/signup" element={< SignupPage />} />
           <Route path="/profile" element={< ProfilePage />} />
@@ -26,7 +32,8 @@ const App = () => {
         </Routes>
       </AuthContextProvider>
     </BrowserRouter>
-  );
+  </ThemeProvider>
+);
 };
 
 export default App;
