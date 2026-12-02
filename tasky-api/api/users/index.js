@@ -38,7 +38,8 @@ async function registerUser(req, res) {
         return res.status(400).json({ success: false, msg: 'Password must be at least 8 characters, including one uppercase letter, one lowercase letter, one number, and one special character' });
     } else {
         await User.create(req.body);
-        res.status(201).json({ success: true, msg: 'User successfully created.' });
+        let token = jwt.sign({ username: req.body.username }, process.env.SECRET);
+        res.status(201).json({ success: true, msg: 'User successfully created.', token: 'BEARER ' + token });
     }
 }
 

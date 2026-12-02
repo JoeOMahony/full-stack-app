@@ -27,6 +27,11 @@ const AuthContextProvider = (props) => {
 
   const register = async (username, password) => {
     const result = await signup(username, password);
+    if (result.token) {
+      setToken(result.token)
+      setIsAuthenticated(true);
+      setUserName(username);
+    }
     return result;
   };
 

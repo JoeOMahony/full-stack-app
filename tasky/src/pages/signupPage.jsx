@@ -35,7 +35,7 @@ const SignUpPage = () => {
   };
 
   if (registered === true) {
-    return <Navigate to="/login" />;
+    return <Navigate to="/tasks" />;
   }
 
   return (
