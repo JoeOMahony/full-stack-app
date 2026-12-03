@@ -7,14 +7,14 @@ Required fields: registrationNumber, userId {composite primary key}
 
 */
 const AircraftSchema = new Schema({
-  registrationNumber: { type: String, required: true },
-  manufacturer: { type: String },
-  model: { type: String },
-  airline: { type: String },
-  yearOfManufacture: { type: Number },
-  operatorCategory: { type: String, enum: ["Commercial", "Private", "Government"]},
-  dateSpotted: Date,
-  notes: String,
+  registrationNumber: { type: String, required: true, trim: true, maxlength: [8, 'Registration number must be at most 8 characters long'] },
+  manufacturer: { type: String, trim: true, maxlength: [100, 'Manufacturer name must be at most 100 characters long'] },
+  model: { type: String, trim: true, maxlength: [60, 'Model name must be at most 60 characters long'] },
+  airline: { type: String, trim: true, maxlength: [100, 'Airline name must be at most 100 characters long'] },
+  yearOfManufacture: { type: Number, min: [1950, 'Year of manufacture must be at least 1950'], max: [new Date().getFullYear(), 'Year of manufacture must not be in the future'] },
+  operatorCategory: { type: String, enum: ["Commercial", "Private", "Government"] },
+  dateSpotted: { type: Date, default: Date.now },
+  notes: { type: String, trim: true, maxlength: [1000, 'Notes must be at most 1000 characters long'] },
   userId: {
     type: Schema.Types.ObjectId,
     ref: 'User',
@@ -28,18 +28,10 @@ const registrationNumberValidator = (registrationNumber) => {
   return regex.test(registrationNumber);
 };
 
-// Checks year is between 1950 and current year
-const yearValidator = (year) => {
-  const currentYear = new Date().getFullYear();
-  return year >= 1950 && year <= currentYear;
-};
-
-// Checks date is in the past
 const dateValidator = (date) => {
-  return date < new Date(); 
+  return date <= new Date();
 };
 
-AircraftSchema.path("yearOfManufacture").validate(yearValidator, 'Year of manufacture must be between 1950 and the current year');
 AircraftSchema.path("registrationNumber").validate(registrationNumberValidator, 'Registration number must start with a letter and only contain alphanumeric characters, plus one optional hyphen');
 AircraftSchema.path("dateSpotted").validate(dateValidator, 'Date spotted must be in the past');
 
