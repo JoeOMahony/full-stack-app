@@ -11,17 +11,17 @@ const AircraftSchema = new Schema({
     validator: Number.isInteger,
     message: 'Year of manufacture must be a whole number'
   } },
-  operatorCategory: { type: String, enum: ["Commercial", "Private", "Government"] },
+  operatorCategory: { type: String, enum: { values: ["Commercial", "Private", "Government"], message: 'Operator category must be either "Commercial", "Private", or "Government"' } },
   dateSpotted: { type: Date, default: Date.now },
   notes: { type: String, trim: true, maxlength: [1000, 'Notes must be at most 1000 characters long'] },
   userId: {
     type: Schema.Types.ObjectId,
     ref: 'User',
-    required: true
+    required: [true, 'User ID is required']
   }
-});
+}, { timestamps: true });
 
-// Checks that the registration number starts with a letter and only contains alphanumeric characters, plus one optional hyphen. Trailing hypens aren't allowed.
+// Checks that the registration number starts with a letter and only contains alphanumeric characters, plus one optional hyphen. Trailing hyphens aren't allowed.
 const registrationNumberValidator = (registrationNumber) => {
   const regex = /^[A-Z][A-Z0-9]*(-[A-Z0-9]+)?$/;
   return regex.test(registrationNumber);
