@@ -1,5 +1,6 @@
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
+import seedAircraftData from '../api/aircraft/aircraftSeeder.js';
 
 dotenv.config();
 
@@ -15,4 +16,6 @@ db.on('disconnected', () => {
 });
 db.once('open', () => {
     console.log(`database connected to ${db.name} on ${db.host}`);
-})
+    // Seeds the database with initial data on startup
+    seedAircraftData();
+});
