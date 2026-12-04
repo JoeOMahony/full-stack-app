@@ -3,6 +3,7 @@ import cors from 'cors';
 import express from 'express';
 import tasksRouter from './api/tasks';
 import usersRouter from './api/users';
+import aircraftRouter from './api/aircraft';
 import authenticate from './authenticate';
 import './db';
 
@@ -30,6 +31,8 @@ app.use(express.json());
 app.use('/api/tasks', authenticate, tasksRouter);
 
 app.use('/api/users', usersRouter);
+
+app.use('/api/aircraft', authenticate, aircraftRouter);
 
 app.use(errHandler);
 
