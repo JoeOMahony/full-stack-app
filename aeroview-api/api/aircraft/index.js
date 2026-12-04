@@ -6,33 +6,35 @@ import asyncHandler from 'express-async-handler';
 
 const router = express.Router();
 
-// Get all aircraft
+// Get all aircraft for the logged-in user
 router.get('/', async (req, res) => {
-    console.log(req.user);
-    const aircraft = await Aircraft.find({ userId: `${req.user._id}`});
+    const aircraft = await Aircraft.find({ userId: req.user._id}); // Users can only see their own aircraft
     res.status(200).json(aircraft);
 });
 
-// Get a user's aircraft
-router.get('/user/:uid', async (req, res) => {
-    const aircraft = await Aircraft.find({ userId: `${req.params.uid}`});
-    res.status(200).json(aircraft);
-});
+// Get a parameter user's aircraft
+// router.get('/user/:uid', async (req, res) => {
+//     const aircraft = await Aircraft.find({ userId: `${req.params.uid}`});
+//     res.status(200).json(aircraft);
+// });
 
 // Add an aircraft
 router.post('/', asyncHandler(async (req, res) => {
     const newAircraft = req.body;
     newAircraft.userId = req.user._id;
-    const aircraft = await Aircraft(newAircraft).save();
+    const aircraft = await new Aircraft(newAircraft).save();
     res.status(201).json(aircraft);
 }));
 
 // Update Aircraft
 router.put('/:id', async (req, res) => {
     if (req.body._id) delete req.body._id;
-    const result = await Aircraft.updateOne({
-        _id: req.params.id,
-    }, req.body);
+    if (req.body.userId) delete req.body.userId; // Prevent changing the userId of the aircraft
+
+    const result = await Aircraft.updateOne({ _id: req.params.id, userId: req.user._id }, // Users can only update their own aircraft
+        req.body, 
+        { runValidators: true }); // Ensure that schema validation runs
+
     if (result.matchedCount) {
         res.status(200).json({ code:200, msg: 'Aircraft Updated Successfully' });
     } else {
@@ -44,7 +46,8 @@ router.put('/:id', async (req, res) => {
 router.delete('/:id', async (req, res) => {
     const result = await Aircraft.deleteOne({
         _id: req.params.id,
-    });
+        userId: req.user._id 
+    }); // Users can only delete their own aircraft
     if (result.deletedCount) {
         res.status(204).json();
     } else {
