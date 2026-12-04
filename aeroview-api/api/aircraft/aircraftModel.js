@@ -3,17 +3,52 @@ import mongoose from 'mongoose';
 const Schema = mongoose.Schema;
 
 const AircraftSchema = new Schema({
-  registrationNumber: { type: String, required: [true, 'Registration number is required'], trim: true, maxlength: [8, 'Registration number must be at most 8 characters long'] },
-  manufacturer: { type: String, trim: true, maxlength: [100, 'Manufacturer name must be at most 100 characters long'] },
-  model: { type: String, trim: true, maxlength: [60, 'Model name must be at most 60 characters long'] },
-  airline: { type: String, trim: true, maxlength: [100, 'Airline name must be at most 100 characters long'] },
-  yearOfManufacture: { type: Number, min: [1950, 'Year of manufacture must be in YYYY format and at least 1950'], max: [new Date().getFullYear(), 'Year of manufacture must not be in the future'], validate: {
-    validator: Number.isInteger,
-    message: 'Year of manufacture must be a whole number'
-  } },
-  operatorCategory: { type: String, enum: { values: ["Commercial", "Private", "Government"], message: 'Operator category must be either "Commercial", "Private", or "Government"' } },
-  dateSpotted: { type: Date, default: Date.now },
-  notes: { type: String, trim: true, maxlength: [1000, 'Notes must be at most 1000 characters long'] },
+  registrationNumber: {
+    type: String,
+    required: [true, 'Registration number is required'],
+    trim: true,
+    maxlength: [8, 'Registration number must be at most 8 characters long']
+  },
+  manufacturer: {
+    type: String,
+    trim: true,
+    maxlength: [100, 'Manufacturer name must be at most 100 characters long']
+  },
+  model: {
+    type: String,
+    trim: true,
+    maxlength: [60, 'Model name must be at most 60 characters long']
+  },
+  airline: {
+    type: String,
+    trim: true,
+    maxlength: [100, 'Airline name must be at most 100 characters long']
+  },
+  yearOfManufacture: {
+    type: Number,
+    min: [1950, 'Year of manufacture must be in YYYY format and at least 1950'],
+    max: [new Date().getFullYear(), 'Year of manufacture must not be in the future'],
+    validate: {
+      validator: Number.isInteger,
+      message: 'Year of manufacture must be a whole number'
+    }
+  },
+  operatorCategory: { 
+    type: String, 
+    enum: { 
+      values: ["Commercial", "Private", "Government"], 
+      message: 'Operator category must be either "Commercial", "Private", or "Government"' 
+    } 
+  },
+  dateSpotted: { 
+    type: Date, 
+    default: Date.now 
+  },
+  notes: { 
+    type: String, 
+    trim: true, 
+    maxlength: [1000, 'Notes must be at most 1000 characters long'] 
+  },
   userId: {
     type: Schema.Types.ObjectId,
     ref: 'User',
