@@ -7,7 +7,8 @@ const AircraftSchema = new Schema({
     type: String,
     required: [true, 'Registration number is required'],
     trim: true,
-    maxlength: [8, 'Registration number must be at most 8 characters long']
+    maxlength: [8, 'Registration number must be at most 8 characters long'],
+    uppercase: true
   },
   manufacturer: {
     type: String,
@@ -29,16 +30,18 @@ const AircraftSchema = new Schema({
     min: [1950, 'Year of manufacture must be in YYYY format and at least 1950'],
     max: [new Date().getFullYear(), 'Year of manufacture must not be in the future'],
     validate: {
-      validator: Number.isInteger,
+      // validator: Number.isInteger,
+      validator: (val) => Number.isInteger(val) || val === null, // Allow null values on optional fields
       message: 'Year of manufacture must be a whole number'
     }
   },
   operatorCategory: { 
     type: String, 
     enum: { 
-      values: ["Commercial", "Private", "Government"], 
-      message: 'Operator category must be either "Commercial", "Private", or "Government"' 
-    } 
+      values: ["Commercial", "Private", "Government", "Unknown"], 
+      message: 'Operator category must be either "Commercial", "Private", "Government", or "Unknown"' 
+    },
+    default: "Unknown"
   },
   dateSpotted: { 
     type: Date, 
