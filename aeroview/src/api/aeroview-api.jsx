@@ -1,17 +1,20 @@
-export const getTasks = async () => {
+export const getAircraft = async () => {
     const response = await fetch(
-        `http://localhost:8080/api/tasks`, {
+        `http://localhost:8080/api/aircraft`, {
             headers: {
                 'Authorization': window.localStorage.getItem('token')
             }
-        }
-    )
+        });
+    if (!response.ok) {
+        const err = await response.json();
+        throw new Error(err.msg || 'Failed to fetch aircraft data');
+    }
     return response.json();
 };
 
-export const addTask = async(data) => {
+export const addAircraft = async(data) => {
     const res = await fetch(
-        `http://localhost:8080/api/tasks`,
+        `http://localhost:8080/api/aircraft`,
         {
             method: 'POST',
             headers: {
@@ -19,29 +22,33 @@ export const addTask = async(data) => {
                 'Authorization': window.localStorage.getItem('token')
             },
             body: JSON.stringify(data)
-        }
-    )
+        });
+    if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.msg || 'Failed to add aircraft');
+    }
         return res.json();
 };
 
-
-export const deleteTask = async (id) => {
-    const res =  fetch(
-        `http://localhost:8080/api/tasks/${id}`,
+export const deleteAircraft = async (id) => {
+    const res =  await fetch(
+        `http://localhost:8080/api/aircraft/${id}`,
         {
             method: 'DELETE',
             headers: {
                 'Authorization': window.localStorage.getItem('token')
             }
-        }
-    )
+        });
+    if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.msg || 'Failed to delete aircraft');
+    }
     return res;
 };
 
-
-export const updateTask = async (data) => {
+export const updateAircraft = async (data) => {
     const res = await fetch(
-        `http://localhost:8080/api/tasks/${data._id}`,
+        `http://localhost:8080/api/aircraft/${data._id}`,
         {
             method: 'PUT',
             headers: {
@@ -49,11 +56,13 @@ export const updateTask = async (data) => {
                 'Authorization': window.localStorage.getItem('token')
             },
             body: JSON.stringify(data)
-        }
-    )
+        });
+    if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.msg || 'Failed to update aircraft');
+    }
         return res.json();
 };
-
 
 export const login = async (username, password) => {
     const response = await fetch('http://localhost:8080/api/users', {
