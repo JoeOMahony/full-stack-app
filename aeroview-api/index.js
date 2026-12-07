@@ -12,10 +12,16 @@ dotenv.config();
 const errHandler = (err, req, res, next) => {
   /* if the error in development then send stack trace to display whole error,
   if it's in production then just send error message  */
-  if(process.env.NODE_ENV === 'production') {
-    return res.status(500).send(`Something went wrong!`);
+  if (err.name === 'ValidationError' || err.name === 'CastError') {
+    return res.status(400).json({ code: 400, msg: err.message });
   }
-  res.status(500).send(`Hey!! You caught the error 👍👍. Here's the details: ${err.stack} `);
+  if (err.name === 'UnauthorizedError') {
+    return res.status(401).json({ code: 401, msg: err.message });
+  }
+  if (process.env.NODE_ENV === 'production') {
+    return res.status(500).json({ code: 500, msg: `Something went wrong!` });
+  }
+  res.status(500).json({ code: 500, msg: `Hey!! You caught the error 👍👍. Here's the details: ${err.stack} ` });
 };
 
 const app = express();

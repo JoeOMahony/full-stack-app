@@ -20,8 +20,11 @@ const authenticate = async (request, response, next) => {
         // Optionally attach the user to the request for further use
         request.user = user; 
         next();
+    // Allows for UnauthorizedError to be caught/handled by the error handler (avoids returning 500 for user errors)
     } catch(err) {
-        next(new Error(`Verification Failed: ${err.message}`));
+        const authError = new Error(`Verification Failed: ${err.message}`);
+        authError.name = 'UnauthorizedError';
+        next(authError);
     }
 };
 
