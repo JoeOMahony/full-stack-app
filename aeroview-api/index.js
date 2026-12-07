@@ -1,7 +1,6 @@
 import dotenv from 'dotenv';
 import cors from 'cors';
 import express from 'express';
-import tasksRouter from './api/tasks';
 import usersRouter from './api/users';
 import aircraftRouter from './api/aircraft';
 import authenticate from './authenticate';
@@ -33,8 +32,6 @@ app.use(cors());
 app.use(express.static('public'));
 
 app.use(express.json());
-
-app.use('/api/tasks', authenticate, tasksRouter);
 
 app.use('/api/users', usersRouter);
 
