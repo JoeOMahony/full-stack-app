@@ -35,7 +35,10 @@ const AuthContextProvider = (props) => {
     return result;
   };
 
-  const signout = () => {
+  const signout = () => { // remove token from local storage on log out
+    localStorage.removeItem("token");
+    setAuthToken(null);
+    setUserName("");
     setTimeout(() => setIsAuthenticated(false), 100);
   }
 
@@ -49,7 +52,7 @@ const AuthContextProvider = (props) => {
         userName
       }}
     >
-      {props.children} {/* eslint-disable-line */}
+      {props.children}
     </AuthContext.Provider>
   );
 };
