@@ -3,6 +3,11 @@ import { useState, useEffect } from 'react';
 import { getAircraft, deleteAircraft } from "../api/aeroview-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
+import Alert from '@mui/material/Alert';
+import CircularProgress from '@mui/material/CircularProgress';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+import imageDublinRunway from '../assets/images/dublin-north-runway.jpg';
 
 function AircraftPage() {
   const [aircraftState, setAircraftState] = useState({ aircraft: [] });
@@ -37,6 +42,24 @@ function AircraftPage() {
 
   return (
     <Container maxWidth="md" component="main">
+      {error && (
+        <Alert severity="error" onClose={() => setError(null)} sx={{ mb: 2 }}>
+          {error}
+        </Alert>
+      )}
+
+      {loading ? (
+        <Box sx={{ display: "flex", justifyContent: "center", my: 4 }}>
+          <CircularProgress />
+        </Box>
+      ) : !error && aircraftState.aircraft.length === 0 ? (
+        <>
+        <Typography align="center" component="p" variant='h4' sx={{ m: 4 }}>
+          You haven't logged any aircraft yet. 
+        </Typography>
+        <Box component="img" src={imageDublinRunway} alt="An empty north runway from Dublin Airport" align='center' sx={{ maxHeight: 400, m: 4 }} />
+        </>
+      ) : (
       <Grid
         container
         spacing={5}
@@ -58,7 +81,8 @@ function AircraftPage() {
             deleteAircraft={() => deleteHandler(aircraft._id)}
           />
         ))}
-      </Grid>
+        </Grid>
+      )}
     </Container>
   );
 }
