@@ -7,10 +7,10 @@ import jwt from 'jsonwebtoken';
 const router = express.Router(); 
 
 // Get all users
-router.get('/', async (req, res) => {
-    const users = await User.find();
-    res.status(200).json(users);
-});
+// router.get('/', async (req, res) => {
+//     const users = await User.find();
+//     res.status(200).json(users);
+// });
 
 // register(Create)/Authenticate User
 router.post('/', asyncHandler(async (req, res) => {
@@ -38,7 +38,7 @@ async function registerUser(req, res) {
         return res.status(400).json({ success: false, msg: 'Password must be at least 8 characters, including one uppercase letter, one lowercase letter, one number, and one special character' });
     } else {
         await User.create(req.body);
-        let token = jwt.sign({ username: req.body.username }, process.env.SECRET);
+        let token = jwt.sign({ username: req.body.username }, process.env.SECRET, { expiresIn: '1h' }); // added token expiry for security
         res.status(201).json({ success: true, msg: 'User successfully created.', token: 'BEARER ' + token });
     }
 }
@@ -51,7 +51,7 @@ async function authenticateUser(req, res) {
 
     const isMatch = await user.comparePassword(req.body.password);
     if (isMatch) {
-        const token = jwt.sign({ username: user.username }, process.env.SECRET);
+        const token = jwt.sign({ username: user.username }, process.env.SECRET, { expiresIn: '1h' }); // added token expiry for security
         res.status(200).json({ success: true, token: 'BEARER ' + token });
     } else {
         res.status(401).json({ success: false, msg: 'Wrong password.' });
