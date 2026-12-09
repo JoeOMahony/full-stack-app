@@ -37,6 +37,12 @@ async function registerUser(req, res) {
     if (!validPassword) {
         return res.status(400).json({ success: false, msg: 'Password must be at least 8 characters, including one uppercase letter, one lowercase letter, one number, and one special character' });
     } else {
+        // duplicate username check
+        const existingUser = await User.findByUserName(req.body.username);
+        if (existingUser) {
+            return res.status(409).json({ success: false, msg: 'Username already exists.' });
+        }
+        
         await User.create(req.body);
         let token = jwt.sign({ username: req.body.username }, process.env.SECRET, { expiresIn: '1h' }); // added token expiry for security
         res.status(201).json({ success: true, msg: 'User successfully created.', token: 'BEARER ' + token });
