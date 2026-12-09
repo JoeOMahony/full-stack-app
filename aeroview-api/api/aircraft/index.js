@@ -1,6 +1,5 @@
 import express from 'express';
 import Aircraft from './aircraftModel';
-import asyncHandler from 'express-async-handler';
 
 // Based on tasks/index.js
 
@@ -19,12 +18,12 @@ router.get('/', async (req, res) => {
 // });
 
 // Add an aircraft
-router.post('/', asyncHandler(async (req, res) => {
+router.post('/', async (req, res) => {
     const newAircraft = req.body;
     newAircraft.userId = req.user._id;
     const aircraft = await new Aircraft(newAircraft).save();
     res.status(201).json(aircraft);
-}));
+});
 
 // Update Aircraft
 router.put('/:id', async (req, res) => {
