@@ -12,47 +12,59 @@ const Aircraft = (props) => {
 
     return (
         <Grid
-            key={props.id}
-            size={{ xs: 12, md: 4 }}
+            size={{ xs: 12, sm: 6, md: 4 }} // allow 2 cards to show
         >
             <Card
                 sx={{
-                    backgroundColor: 'lightblue',
-                    padding: '20px'
+                    height: "100%",
+                    display: "flex",
+                    flexDirection: "column",
+                    backgroundColor: '#f8fafc',
+                    padding: '20px',
+                    border: '1px solid #d9e2ec'
                 }}
             >
                 <CardHeader
-                    title={props.registrationNumber}
+                    title={
+                        <Typography
+                            variant="h5"
+                            component="p"
+                            sx={{ fontSize: '1.75rem', fontWeight: 700, letterSpacing: '4px', fontFamily: 'monospace' }}
+                        >
+                            {props.registrationNumber}
+                        </Typography>
+                    }
                     sx={{
-                        backgroundColor: 'white',
+                        backgroundColor: 'primary.main',
+                        color: 'white',
                         borderRadius: '3px',
                         padding: '20px',
-                        textAlign: 'center'
+                        textAlign: 'center',
                     }}
                 />
 
-                <CardContent>
+                <CardContent sx={{ flexGrow: 1 }}>
                     <Box sx={{ display: 'flex', justifyContent: 'center', padding: '10px' }}>
-                        <Typography component="p" variant="subtitle2" color="text.primary">
-                            Spotted: {props.dateSpotted ? new Date(props.dateSpotted).toLocaleDateString() : 'N/A'}
+                        <Typography component="p" variant="body1" sx={{ color: '#334e68', textTransform: 'uppercase', letterSpacing: '2px', fontWeight: 600 }}>
+                            {props.dateSpotted ? new Date(props.dateSpotted).toLocaleDateString() : 'N/A'}
                         </Typography>
                     </Box>
 
                     {(props.manufacturer || props.model || props.airline || props.yearOfManufacture) && (
                         <Box sx={{ textAlign: 'center', padding: '10px' }}>
-                            {(props.manufacturer || props.model) && (
-                                <Typography variant="subtitle2">
-                                    {props.manufacturer} {props.model}
-                                </Typography>
-                            )}
                             {props.airline && (
-                                <Typography variant="subtitle2" color="text.secondary">
+                                <Typography variant="body1" sx={{ color: '#334e68', fontWeight: 500 }}>
                                     {props.airline}
                                 </Typography>
                             )}
+                            {(props.manufacturer || props.model) && (
+                                <Typography variant="h6" sx={{ color: 'primary.main', fontWeight: 700 }}>
+                                    {props.manufacturer} {props.model}
+                                </Typography>
+                            )}
                             {props.yearOfManufacture && (
-                                <Typography variant="subtitle2" color="text.secondary">
-                                    Built: {props.yearOfManufacture}
+                                <Typography variant="body1" sx={{ color: '#334e68', letterSpacing: '2px', fontWeight: 600 }}>
+                                    MFG: {props.yearOfManufacture}
                                 </Typography>
                             )}
                         </Box>
@@ -63,10 +75,10 @@ const Aircraft = (props) => {
                             <Chip
                                 label={props.operatorCategory}
                                 sx={{
-                                    backgroundColor:
-                                        props.operatorCategory === "Commercial" ? 'lightgreen' :
-                                            props.operatorCategory === "Private" ? 'goldenrod' :
-                                                props.operatorCategory === "Government" ? 'red' : 'lightgrey'
+                                    bgcolor:
+                                        props.operatorCategory === "Commercial" ? "#d0ede6" :
+                                            props.operatorCategory === "Private" ? "#f3e5f5" :
+                                                props.operatorCategory === "Government" ? "#fde8e8" : "#e2e8f0"
                                 }}
                             />
                         </Box>
@@ -75,7 +87,7 @@ const Aircraft = (props) => {
                     {props.notes && (
                         <Typography
                             component="p"
-                            variant="subtitle1"
+                            variant="body1"
                             align="center"
                             sx={{ fontStyle: 'italic' }}
                         >
@@ -87,7 +99,8 @@ const Aircraft = (props) => {
                 <CardActions
                     sx={{
                         justifyContent: 'flex-end',
-                        padding: '20px'
+                        padding: '20px',
+                        borderTop: '2px dashed #d9e2ec'
                     }}
                 >
                     <Button
@@ -102,7 +115,6 @@ const Aircraft = (props) => {
             </Card>
         </Grid>
     )
-
 }
 
 export default Aircraft;
