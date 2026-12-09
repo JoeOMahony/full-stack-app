@@ -53,34 +53,42 @@ function AircraftPage() {
           <CircularProgress />
         </Box>
       ) : !error && aircraftState.aircraft.length === 0 ? (
-        <>
-        <Typography align="center" component="p" variant='h4' sx={{ m: 4 }}>
-          You haven't logged any aircraft yet. 
-        </Typography>
-        <Box component="img" src={imageDublinRunway} alt="An empty north runway from Dublin Airport" align='center' sx={{ maxHeight: 400, m: 4 }} />
-        </>
-      ) : (
-      <Grid
-        container
-        spacing={5}
-        sx={{
-          justifyContent: "center",
-        }}
-      >
-        {aircraftState.aircraft.map((aircraft) => (
-          <AircraftCard
-            key={aircraft._id}
-            registrationNumber={aircraft.registrationNumber}
-            notes={aircraft.notes}
-            dateSpotted={aircraft.dateSpotted}
-            operatorCategory={aircraft.operatorCategory}
-            manufacturer={aircraft.manufacturer}
-            model={aircraft.model}
-            airline={aircraft.airline}
-            yearOfManufacture={aircraft.yearOfManufacture}
-            deleteAircraft={() => deleteHandler(aircraft._id)}
+        <Box sx={{ textAlign: "center", my: 4 }}>
+          <Typography component="p" variant="h4" sx={{ mb: 1, color: "primary.main" }}>
+            You haven't logged any aircraft yet.
+          </Typography>
+          <Typography component="p" variant="h6" sx={{ mb: 3}}>
+            Once you log an aircraft, it will show up here.
+          </Typography>
+          <Box
+            component="img"
+            src={imageDublinRunway}
+            alt="An empty north runway at Dublin Airport"
+            sx={{ maxWidth: "100%", maxHeight: 450, borderRadius: 1 }}
           />
-        ))}
+        </Box>
+      ) : (
+        <Grid
+          container
+          spacing={5}
+          sx={{
+            justifyContent: "center",
+          }}
+        >
+          {aircraftState.aircraft.map((aircraft) => (
+            <AircraftCard
+              key={aircraft._id}
+              registrationNumber={aircraft.registrationNumber}
+              notes={aircraft.notes}
+              dateSpotted={aircraft.dateSpotted}
+              operatorCategory={aircraft.operatorCategory}
+              manufacturer={aircraft.manufacturer}
+              model={aircraft.model}
+              airline={aircraft.airline}
+              yearOfManufacture={aircraft.yearOfManufacture}
+              deleteAircraft={() => deleteHandler(aircraft._id)}
+            />
+          ))}
         </Grid>
       )}
     </Container>
