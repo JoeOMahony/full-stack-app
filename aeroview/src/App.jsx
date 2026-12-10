@@ -10,6 +10,7 @@ import ProtectedRoutes from "./protectedRoutes";
 import { ThemeProvider } from '@mui/material/styles';
 import myTheme from './theme';
 import CssBaseline from '@mui/material/CssBaseline';
+import AddAircraftPage from "./pages/addAircraftPage";
 
 import './App.css';
 
@@ -26,7 +27,8 @@ const App = () => {
             <Route path="/signup" element={< SignupPage />} />
             <Route path="/profile" element={< ProfilePage />} />
             <Route element={<ProtectedRoutes />}>
-              <Route path="/aircraft" element={< AircraftPage />} />
+            <Route path="/aircraft" element={< AircraftPage />} />
+            <Route path="/aircraft/add" element={< AddAircraftPage />} />
             </Route>
             <Route path="*" element={<Navigate to="/" />} />
           </Routes>
