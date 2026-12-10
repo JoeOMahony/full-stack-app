@@ -44,6 +44,10 @@ function AircraftPage() {
 
   return (
     <Container maxWidth="md" component="main">
+      <Typography variant="h4" component="h1" sx={{ mb: 3, color: "primary.main" }}>
+        My Aircraft
+      </Typography>
+
       {error && (
         <Alert severity="error" onClose={() => setError(null)} sx={{ mb: 2 }}>
           {error}
@@ -59,7 +63,7 @@ function AircraftPage() {
           <Typography component="p" variant="h4" sx={{ mb: 1, color: "primary.main" }}>
             You haven't added any aircraft yet.
           </Typography>
-          <Typography component="p" variant="h6" sx={{ mb: 3}}>
+          <Typography component="p" variant="h6" sx={{ mb: 3 }}>
             Once you add one, it will show up here.
           </Typography>
           <Box>
