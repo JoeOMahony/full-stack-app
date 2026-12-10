@@ -24,7 +24,10 @@ const Header = () => {
             {context.isAuthenticated ? (
               <>
                 <Button color="inherit" component={Link} to="/aircraft">
-                  Aircraft
+                  My Aircraft
+                </Button>
+                <Button color="inherit" component={Link} to="/aircraft/add">
+                  Add Aircraft
                 </Button>
                 <Button color="inherit" component={Link} to="/profile">
                   Profile

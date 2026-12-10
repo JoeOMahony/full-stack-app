@@ -48,8 +48,6 @@ function AircraftPage() {
         </Alert>
       )}
 
-      <a href="/aircraft/add">Add Aircraft</a>
-
       {loading ? (
         <Box sx={{ display: "flex", justifyContent: "center", my: 4 }}>
           <CircularProgress />
