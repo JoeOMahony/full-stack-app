@@ -13,7 +13,7 @@ const AircraftForm = (props) => {
         manufacturer: initialData.manufacturer || '',
         model: initialData.model || '',
         airline: initialData.airline || '',
-        yearOfManufacture: initialData.yearOfManufacture != null ? initialData.yearOfManufacture : ' ',
+        yearOfManufacture: initialData.yearOfManufacture != null ? initialData.yearOfManufacture : '',
         operatorCategory: initialData.operatorCategory || 'Unknown',
         dateSpotted: initialData.dateSpotted ? initialData.dateSpotted.slice(0, 10) : '', // remove the hours/minutes/sec part of the iso timestamp
         notes: initialData.notes || ''
@@ -55,7 +55,7 @@ const AircraftForm = (props) => {
                 value={formData.registrationNumber}
                 onChange={handleChange}
                 required 
-                helperText="e.g. EI-XLX"  // using the newest (10/12/26) Aer Lingus plane for all examples, real 
+                placeholder="e.g. EI-XLX"  // using the newest (10/12/26) Aer Lingus plane for all examples, real 
                 slotProps={{ htmlInput: { maxLength: 8 }}} // All match the mongoose schema, good double checking
             />
 
@@ -64,7 +64,7 @@ const AircraftForm = (props) => {
                 label="Manufacturer"
                 value={formData.manufacturer}
                 onChange={handleChange}
-                helperText="Airbus"
+                placeholder="Airbus"
                 slotProps={{ htmlInput: { maxLength: 100 }}}
             />
 
@@ -73,7 +73,7 @@ const AircraftForm = (props) => {
                 label="Model"
                 value={formData.model}
                 onChange={handleChange}
-                helperText="A321XLR" // should've called this family instead of model. I'm using family here instead of the model number so it makes more sense
+                placeholder="A321XLR" // should've called this family instead of model. I'm using family here instead of the model number so it makes more sense
                 slotProps={{ htmlInput: { maxLength: 60 }}}
             />
 
@@ -82,7 +82,7 @@ const AircraftForm = (props) => {
                 label="Airline"
                 value={formData.airline}
                 onChange={handleChange}
-                helperText="Aer Lingus"
+                placeholder="Aer Lingus"
                 slotProps={{ htmlInput: { maxLength: 100 }}}
             />
 
@@ -92,7 +92,7 @@ const AircraftForm = (props) => {
                 label="Year of Manufacture"
                 value={formData.yearOfManufacture}
                 onChange={handleChange}
-                helperText="2025"
+                placeholder="2025"
                 slotProps={{ htmlInput: { min: 1950, max: new Date().getFullYear() }}}
             />
 
@@ -125,7 +125,7 @@ const AircraftForm = (props) => {
                 onChange={handleChange}
                 multiline
                 rows={3}
-                helperText="Caught Aer Lingus's newest XLR at EIDW. Named after St Brendan the Navigator. Longest range single-aisle commercial airliner in operation. 
+                placeholder="Caught Aer Lingus's newest XLR at EIDW. Named after St Brendan the Navigator. Longest range single-aisle commercial airliner in operation. 
                 Fitted out in the C16 Y168 layout for the thinner NA routes." // C is business, Y is economy
                 slotProps={{ htmlInput: { maxLength: 1000 }}}
             />
