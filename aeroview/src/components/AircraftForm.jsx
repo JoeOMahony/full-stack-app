@@ -1,7 +1,12 @@
 import { useState } from 'react';
+import Box from '@mui/material/Box';
+import TextField from '@mui/material/TextField';
+import MenuItem from '@mui/material/MenuItem';
+import Button from '@mui/material/Button';
 
 const AircraftForm = (props) => {
     const initialData = props.initialData || {};
+    const today = new Date().toISOString().split('T')[0]; // needed for form default, this all a back-up to mongoose defaults/validations
 
     const [formData, setFormData] = useState({
         registrationNumber: initialData.registrationNumber || '',
@@ -13,6 +18,123 @@ const AircraftForm = (props) => {
         dateSpotted: initialData.dateSpotted ? initialData.dateSpotted.slice(0, 10) : '', // remove the hours/minutes/sec part of the iso timestamp
         notes: initialData.notes || ''
     });
-}
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData((prev) => ({ ...prev, [name]: value }));
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
+        const vals = {
+            registrationNumber: formData.registrationNumber,
+            manufacturer: formData.manufacturer,
+            model: formData.model,
+            airline: formData.airline,
+            operatorCategory: formData.operatorCategory,
+            notes: formData.notes
+        };
+
+        if (formData.yearOfManufacture !== '') {
+            vals.yearOfManufacture = Number(formData.yearOfManufacture);
+        }
+
+        if (formData.dateSpotted !== '') {
+            vals.dateSpotted = formData.dateSpotted;
+        }
+
+        props.onSubmit(vals);
+    };
+    
+    return (
+        <Box component="form" onSubmit={handleSubmit}>
+            <TextField 
+                name="registrationNumber"
+                label="Registration Number"
+                value={formData.registrationNumber}
+                onChange={handleChange}
+                required 
+                helperText="e.g. EI-XLX"  // using the newest (10/12/26) Aer Lingus plane for all examples, real 
+                slotProps={{ htmlInput: { maxLength: 8 }}} // All match the mongoose schema, good double checking
+            />
+
+            <TextField
+                name="manufacturer"
+                label="Manufacturer"
+                value={formData.manufacturer}
+                onChange={handleChange}
+                helperText="Airbus"
+                slotProps={{ htmlInput: { maxLength: 100 }}}
+            />
+
+            <TextField
+                name="model"
+                label="Model"
+                value={formData.model}
+                onChange={handleChange}
+                helperText="A321XLR" // should've called this family instead of model. I'm using family here instead of the model number so it makes more sense
+                slotProps={{ htmlInput: { maxLength: 60 }}}
+            />
+
+            <TextField
+                name="airline"
+                label="Airline"
+                value={formData.airline}
+                onChange={handleChange}
+                helperText="Aer Lingus"
+                slotProps={{ htmlInput: { maxLength: 100 }}}
+            />
+
+            <TextField
+                type="number"
+                name="yearOfManufacture"
+                label="Year of Manufacture"
+                value={formData.yearOfManufacture}
+                onChange={handleChange}
+                helperText="2025"
+                slotProps={{ htmlInput: { min: 1950, max: new Date().getFullYear() }}}
+            />
+
+            <TextField
+                select
+                name="operatorCategory"
+                label="Operator Category"
+                value={formData.operatorCategory}
+                onChange={handleChange}
+            >
+                <MenuItem value="Commercial">Commercial</MenuItem>
+                <MenuItem value="Private">Private</MenuItem>
+                <MenuItem value="Government">Government</MenuItem>
+                <MenuItem value="Unknown">Unknown</MenuItem>
+            </TextField>
+
+            <TextField
+                type="date"
+                name="dateSpotted"
+                label="Date Spotted"
+                value={formData.dateSpotted}
+                onChange={handleChange}
+                slotProps={{ inputLabel: { shrink: true }, htmlInput: { max: today }}}
+            />
+
+            <TextField
+                name="notes"
+                label="Notes"
+                value={formData.notes}
+                onChange={handleChange}
+                multiline
+                rows={3}
+                helperText="Caught Aer Lingus's newest XLR at EIDW. Named after St Brendan the Navigator. Longest range single-aisle commercial airliner in operation. 
+                Fitted out in the C16 Y168 layout for the thinner NA routes." // C is business, Y is economy
+                slotProps={{ htmlInput: { maxLength: 1000 }}}
+            />
+
+            <Button type="submit" variant="contained" disabled={props.submitting}>
+                {props.submitting ? 'Saving...' : (props.submitLabel || 'Save Aircraft')}
+            </Button>
+        </Box>
+    );
+};
 
 export default AircraftForm;
