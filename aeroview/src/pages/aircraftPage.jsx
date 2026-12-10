@@ -8,6 +8,8 @@ import CircularProgress from '@mui/material/CircularProgress';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import imageDublinRunway from '../assets/images/dublin-north-runway.jpg';
+import Button from '@mui/material/Button';
+import { Link } from 'react-router';
 
 function AircraftPage() {
   const [aircraftState, setAircraftState] = useState({ aircraft: [] });
@@ -55,11 +57,16 @@ function AircraftPage() {
       ) : !error && aircraftState.aircraft.length === 0 ? (
         <Box sx={{ textAlign: "center", my: 4 }}>
           <Typography component="p" variant="h4" sx={{ mb: 1, color: "primary.main" }}>
-            You haven't logged any aircraft yet.
+            You haven't added any aircraft yet.
           </Typography>
           <Typography component="p" variant="h6" sx={{ mb: 3}}>
-            Once you log an aircraft, it will show up here.
+            Once you add one, it will show up here.
           </Typography>
+          <Box>
+            <Button variant="contained" component={Link} to="/aircraft/add" sx={{ mb: 3 }}>
+              Add Aircraft
+            </Button>
+          </Box>
           <Box
             component="img"
             src={imageDublinRunway}

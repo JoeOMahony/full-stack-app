@@ -1,10 +1,26 @@
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import AircraftForm from '../components/AircraftForm';
+import { addAircraft } from '../api/aeroview-api';
+import { useState } from 'react';
+import { useNavigate } from 'react-router';
 
 function AddAircraftPage() {
-    const handleSubmit = (vals) => {
-        console.log('User added an aircraft: ', vals);
+    const [error, setError] = useState(null);
+    const [submitting, setSubmitting] = useState(false);
+    const navigate = useNavigate();
+
+    const handleSubmit = async (vals) => {
+        try {
+            setError(null);
+            setSubmitting(true);
+            await addAircraft(vals);
+            navigate('/aircraft');
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setSubmitting(false);
+        }
     };
 
     return (
@@ -12,7 +28,12 @@ function AddAircraftPage() {
             <Typography variant="h4" component="h1" sx={{ mb: 3 }}>
                 Add Aircraft
             </Typography>
-            <AircraftForm onSubmit={handleSubmit} />
+            <AircraftForm
+                onSubmit={handleSubmit}
+                error={error}
+                submitting={submitting}
+                submitLabel="Add Aircraft"
+            />
         </Container>
     );
 }
