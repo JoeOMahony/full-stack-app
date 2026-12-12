@@ -11,12 +11,17 @@ const LoginPage = () => {
     const [password, setPassword] = useState("");
     const [errorMessage, setErrorMessage] = useState("");
 
-    const login = async () => {
+    const login = async (e) => {
+        e.preventDefault();
         setErrorMessage("");
-        const result = await context.authenticate(userName, password);
+        try { // Check if the backend is online before authenticating credentials
+            const result = await context.authenticate(userName, password);
 
-        if (!result.token) {
-            setErrorMessage(result.msg);
+            if (!result.token) {
+                setErrorMessage(result.msg);
+            }
+        } catch {
+            setErrorMessage("Unable to reach the backend. Please try again later.");
         }
     };
 
@@ -31,7 +36,7 @@ const LoginPage = () => {
 
     return (
         <Container maxWidth="xs" sx={{ mt: 4, textAlign: "center" }}>
-            <Stack spacing={2}>
+            <Stack spacing={2} component="form" onSubmit={login}>
                 <Typography variant="h4">
                     Login page
                 </Typography>
@@ -63,7 +68,7 @@ const LoginPage = () => {
                     </Typography>
                 )}
 
-                <Button variant="contained" onClick={login}>
+                <Button variant="contained" type="submit">
                     Log in
                 </Button>
 

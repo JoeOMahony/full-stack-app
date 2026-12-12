@@ -11,7 +11,8 @@ const SignUpPage = () => {
   const [registered, setRegistered] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
-  const register = async () => {
+  const register = async (e) => {
+    e.preventDefault();
     setErrorMessage("");
 
     if (password !== passwordAgain) {
@@ -25,12 +26,16 @@ const SignUpPage = () => {
       return;
     }
 
-    const result = await context.register(userName, password);
+    try { // move entire block into a try-catch in case the backend is down
+      const result = await context.register(userName, password);
 
-    if (result.success) {
-      setRegistered(true);
-    } else {
-      setErrorMessage(result.msg);
+      if (result.success) {
+        setRegistered(true);
+      } else {
+        setErrorMessage(result.msg);
+      }
+    } catch {
+      setErrorMessage("Unable to connect to the backend. Please try again later.")
     }
   };
 
@@ -40,7 +45,7 @@ const SignUpPage = () => {
 
   return (
     <Container maxWidth="xs" sx={{ mt: 4, textAlign: "center" }}>
-      <Stack spacing={2}>
+      <Stack spacing={2} component="form" onSubmit={register}>
         <Typography variant="h4">
           SignUp page
         </Typography>
@@ -84,7 +89,7 @@ const SignUpPage = () => {
           </Typography>
         )}
 
-        <Button variant="contained" onClick={register}>
+        <Button variant="contained" type="submit">
           Register
         </Button>
       </Stack>
