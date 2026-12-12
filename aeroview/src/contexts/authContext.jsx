@@ -5,9 +5,10 @@ export const AuthContext = createContext(null); //eslint-disable-line
 
 const AuthContextProvider = (props) => {
   const existingToken = localStorage.getItem("token");
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const existingUserName = localStorage.getItem("userName") || ""; // locally stored to allow users to stay logged in after refreshing
+  const [isAuthenticated, setIsAuthenticated] = useState(Boolean(existingToken)); // User may already be logged-in on refresh
   const [authToken, setAuthToken] = useState(existingToken); //eslint-disable-line
-  const [userName, setUserName] = useState("");
+  const [userName, setUserName] = useState(existingUserName);
 
   //Function to put JWT token in local storage.
   const setToken = (data) => {
@@ -21,6 +22,7 @@ const AuthContextProvider = (props) => {
       setToken(result.token)
       setIsAuthenticated(true);
       setUserName(username);
+      localStorage.setItem("userName", username);
     }
     return result;
   };
@@ -31,12 +33,14 @@ const AuthContextProvider = (props) => {
       setToken(result.token)
       setIsAuthenticated(true);
       setUserName(username);
+      localStorage.setItem("userName", username);
     }
     return result;
   };
 
   const signout = () => { // remove token from local storage on log out
     localStorage.removeItem("token");
+    localStorage.removeItem("userName");
     setAuthToken(null);
     setUserName("");
     setTimeout(() => setIsAuthenticated(false), 100);
