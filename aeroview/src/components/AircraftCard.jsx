@@ -7,6 +7,7 @@ import CardHeader from '@mui/material/CardHeader';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
+import { Link } from 'react-router';
 
 const Aircraft = (props) => {
 
@@ -103,6 +104,16 @@ const Aircraft = (props) => {
                         borderTop: '2px dashed #d9e2ec'
                     }}
                 >
+                    <Button
+                        variant="contained"
+                        size="small"
+                        color="error"
+                        component={Link}
+                        to={`/aircraft/edit/${props.id}`} // navigate to editAircraftPage on that aircraft's id
+                        // onClick={props.deleteAircraft}
+                    >
+                        Edit
+                    </Button>
                     <Button
                         variant="contained"
                         size="small"

@@ -89,6 +89,7 @@ function AircraftPage() {
           {aircraftState.aircraft.map((aircraft) => (
             <AircraftCard
               key={aircraft._id}
+              id={aircraft._id} // for button to editAircraftPage
               registrationNumber={aircraft.registrationNumber}
               notes={aircraft.notes}
               dateSpotted={aircraft.dateSpotted}

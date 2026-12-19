@@ -4,7 +4,6 @@ import AircraftForm from '../components/AircraftForm';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import Box from '@mui/material/Box';
-import imageAerLingus from '../assets/images/aer-lingus-ei-nsa.jpg';
 import { useParams } from 'react-router';
 import { getAircraftById, updateAircraft } from '../api/aeroview-api';
 import { useEffect } from 'react';
