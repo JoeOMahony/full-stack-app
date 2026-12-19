@@ -11,6 +11,7 @@ import { ThemeProvider } from '@mui/material/styles';
 import myTheme from './theme';
 import CssBaseline from '@mui/material/CssBaseline';
 import AddAircraftPage from "./pages/addAircraftPage";
+import EditAircraftPage from "./pages/editAircraftPage";
 
 import './App.css';
 
