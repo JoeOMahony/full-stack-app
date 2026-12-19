@@ -11,6 +11,16 @@ router.get('/', async (req, res) => {
     res.status(200).json(aircraft);
 });
 
+// Get a single aircraft by ID for the logged-in user
+router.get('/:id', async (req, res) => {
+    const aircraft = await Aircraft.findOne({ _id: req.params.id, userId: req.user._id }); // Users can only see their own aircraft
+    if (aircraft) {
+        res.status(200).json(aircraft);
+    } else {
+        res.status(404).json({ code: 404, msg: 'Unable to find aircraft with ID: ' + req.params.id });
+    }
+});
+
 // Get a parameter user's aircraft
 // router.get('/user/:uid', async (req, res) => {
 //     const aircraft = await Aircraft.find({ userId: `${req.params.uid}`});

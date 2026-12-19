@@ -12,6 +12,21 @@ export const getAircraft = async () => {
     return response.json();
 };
 
+// based on getAircraft()
+export const getAircraftById = async (id) => {
+    const response = await fetch(
+        `http://localhost:8080/api/aircraft/${id}`, {
+            headers: {
+                'Authorization': window.localStorage.getItem('token')
+            }
+        });
+    if (!response.ok) {
+        const err = await response.json();
+        throw new Error(err.msg || 'Failed to fetch aircraft data');
+    }
+    return response.json();
+};
+
 export const addAircraft = async(data) => {
     const res = await fetch(
         `http://localhost:8080/api/aircraft`,
