@@ -1,5 +1,6 @@
 import { useState, createContext } from "react";
 import { login, signup } from "../api/aeroview-api";
+import { useQueryClient } from "@tanstack/react-query";
 
 export const AuthContext = createContext(null); //eslint-disable-line
 
@@ -9,6 +10,7 @@ const AuthContextProvider = (props) => {
   const [isAuthenticated, setIsAuthenticated] = useState(Boolean(existingToken)); // User may already be logged-in on refresh
   const [authToken, setAuthToken] = useState(existingToken); //eslint-disable-line
   const [userName, setUserName] = useState(existingUserName);
+  const queryClient = useQueryClient();
 
   //Function to put JWT token in local storage.
   const setToken = (data) => {
@@ -43,6 +45,7 @@ const AuthContextProvider = (props) => {
     localStorage.removeItem("userName");
     setAuthToken(null);
     setUserName("");
+    queryClient.clear(); // Clear the query cache when signing out 
     setTimeout(() => setIsAuthenticated(false), 100);
   }
 
