@@ -99,7 +99,7 @@ const Aircraft = (props) => {
 
                 <CardActions
                     sx={{
-                        justifyContent: 'flex-end',
+                        justifyContent: 'space-between',
                         padding: '20px',
                         borderTop: '2px dashed #d9e2ec'
                     }}
@@ -107,7 +107,7 @@ const Aircraft = (props) => {
                     <Button
                         variant="contained"
                         size="small"
-                        color="error"
+                        sx={{ backgroundColor: "#efeded", color: "black" }}
                         component={Link}
                         to={`/aircraft/edit/${props.id}`} // navigate to editAircraftPage on that aircraft's id
                         // onClick={props.deleteAircraft}
