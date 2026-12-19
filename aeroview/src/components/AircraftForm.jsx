@@ -38,12 +38,13 @@ const AircraftForm = (props) => {
             notes: formData.notes
         };
 
-        if (formData.yearOfManufacture !== '') {
-            vals.yearOfManufacture = Number(formData.yearOfManufacture);
-        }
+        // Two below optional fields can be emptied on edit
+        vals.yearOfManufacture = formData.yearOfManufacture !== '' ? Number(formData.yearOfManufacture) : null;
 
         if (formData.dateSpotted !== '') {
             vals.dateSpotted = formData.dateSpotted;
+        } else if (props.initialData) {
+            vals.dateSpotted = null;
         }
 
         props.onSubmit(vals);
