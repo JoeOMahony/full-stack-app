@@ -1,5 +1,6 @@
 import AircraftCard from '../components/AircraftCard';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getAircraft, deleteAircraft } from "../api/aeroview-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
@@ -11,34 +12,25 @@ import imageDublinRunway from '../assets/images/dublin-north-runway.jpg';
 import Button from '@mui/material/Button';
 import { Link } from 'react-router';
 
-function AircraftPage() {
-  const [aircraftState, setAircraftState] = useState({ aircraft: [] });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
 
-  useEffect(() => {
-    getAircraft()
-      .then((aircraft) => {
-        setAircraftState({ aircraft: aircraft });
-      })
-      .catch((err) => {
-        setError(err.message);
-      })
-      .finally(() => {
-        setLoading(false);
+function AircraftPage() {
+  const [deleteError, setDeleteError] = useState(null);
+  const queryClient = useQueryClient();
+
+  const { data: aircraftList = [], error, isPending, isError } =
+      useQuery({
+        queryKey: ['aircraft'],
+        queryFn: getAircraft,
       });
-  }, []);
 
   const deleteHandler = async (id) => {
     try {
-      setError(null);
+      setDeleteError(null); 
       // Only update the state to remove the aircraft if the API says the delete was successful
       await deleteAircraft(id); // intentional block
-      setAircraftState((prev) => ({
-        aircraft: prev.aircraft.filter((a) => a._id !== id),
-      }));
+      queryClient.invalidateQueries({ queryKey: ['aircraft'] });
     } catch (err) {
-      setError(err.message);
+      setDeleteError(err.message);
     }
   };
 
@@ -48,17 +40,17 @@ function AircraftPage() {
         My Aircraft
       </Typography>
 
-      {error && (
-        <Alert severity="error" onClose={() => setError(null)} sx={{ mb: 2 }}>
-          {error}
+      { (isError || deleteError ) && (
+        <Alert severity="error" onClose={deleteError ? () => setDeleteError(null) : undefined} sx={{ mb: 2 }}>
+          { deleteError || error.message }
         </Alert>
       )}
 
-      {loading ? (
+      {isPending ? (
         <Box sx={{ display: "flex", justifyContent: "center", my: 4 }}>
           <CircularProgress />
         </Box>
-      ) : !error && aircraftState.aircraft.length === 0 ? (
+      ) : !isError && aircraftList.length === 0 ? (
         <Box sx={{ textAlign: "center", my: 4 }}>
           <Typography component="p" variant="h4" sx={{ mb: 1, color: "primary.main" }}>
             You haven't added any aircraft yet.
@@ -86,7 +78,7 @@ function AircraftPage() {
             justifyContent: "center",
           }}
         >
-          {aircraftState.aircraft.map((aircraft) => (
+          {aircraftList.map((aircraft) => (
             <AircraftCard
               key={aircraft._id}
               id={aircraft._id} // for button to editAircraftPage
