@@ -8,7 +8,7 @@ const router = express.Router();
 
 // Get all aircraft for the logged-in user
 router.get('/', async (req, res) => {
-    const aircraft = await Aircraft.find({ userId: req.user._id}); // Users can only see their own aircraft
+    const aircraft = await Aircraft.find({ userId: req.user._id }); // Users can only see their own aircraft
     res.status(200).json(aircraft);
 });
 
@@ -36,10 +36,10 @@ router.post('/list', async (req, res) => {
     }
 
     const user = await User.findByIdAndUpdate(
-            req.user._id,
-            { $addToSet: { favourites: aircraft._id } }, // storing the document reference, not the document
-            { returnDocument: 'after' }
-        ).populate('favourites');
+        req.user._id,
+        { $addToSet: { favourites: aircraft._id } }, // storing the document reference, not the document
+        { returnDocument: 'after' }
+    ).populate('favourites');
 
     res.status(201).json(user.favourites);
 });
@@ -59,6 +59,29 @@ router.delete('/list/:aircraftId', async (req, res) => {
     } else {
         res.status(404).json({ code: 404, msg: 'User not found for ID: ' + req.user._id });
     }
+});
+
+// Clear the favourites list
+router.put('/list', async (req, res) => {
+    const { aircraftIds = [] } = req.body || {}; // default to empty arr if not provided
+    if (!Array.isArray(aircraftIds)) {
+        return res.status(400).json({ code: 400, msg: 'aircraftIds must be an array: ' + typeof aircraftIds });
+    }
+
+    const ownedAircraft = await Aircraft.find({
+        _id: {
+            $in: aircraftIds
+        }, userId: req.user._id
+    });
+    const validIds = ownedAircraft.map((a) => a._id);
+
+    const user = await User.findByIdAndUpdate(
+        req.user._id,
+        { favourites: validIds },
+        { returnDocument: 'after' }
+    ).populate('favourites');
+
+    res.status(200).json(user.favourites);
 });
 
 // Get a single aircraft by ID for the logged-in user
@@ -91,11 +114,11 @@ router.put('/:id', async (req, res) => {
     if (req.body.userId) delete req.body.userId; // Prevent changing the userId of the aircraft
 
     const result = await Aircraft.updateOne({ _id: req.params.id, userId: req.user._id }, // Users can only update their own aircraft
-        req.body, 
+        req.body,
         { runValidators: true }); // Ensure that schema validation runs
 
     if (result.matchedCount) {
-        res.status(200).json({ code:200, msg: 'Aircraft Updated Successfully' });
+        res.status(200).json({ code: 200, msg: 'Aircraft Updated Successfully' });
     } else {
         res.status(404).json({ code: 404, msg: 'Unable to find Aircraft' });
     }
@@ -105,9 +128,11 @@ router.put('/:id', async (req, res) => {
 router.delete('/:id', async (req, res) => {
     const result = await Aircraft.deleteOne({
         _id: req.params.id,
-        userId: req.user._id 
+        userId: req.user._id
     }); // Users can only delete their own aircraft
     if (result.deletedCount) {
+        // Remove from favourites if it was there
+        await User.findByIdAndUpdate(req.user._id, { $pull: { favourites: req.params.id } });
         res.status(204).json();
     } else {
         res.status(404).json({ code: 404, msg: 'Unable to find Aircraft' });
