@@ -1,5 +1,6 @@
 import express from 'express';
 import Aircraft from './aircraftModel';
+import User from '../users/userModel'; // where favourites schema is
 
 // Based on tasks/index.js
 
@@ -9,6 +10,38 @@ const router = express.Router();
 router.get('/', async (req, res) => {
     const aircraft = await Aircraft.find({ userId: req.user._id}); // Users can only see their own aircraft
     res.status(200).json(aircraft);
+});
+
+// Favourites functionality 
+// Get favourites list for the logged in user
+router.get('/list', async (req, res) => {
+    const user = await User.findById(req.user._id).populate('favourites');
+    if (user) {
+        res.status(200).json(user.favourites);
+    } else {
+        res.status(404).json({ code: 404, msg: 'User not found with ID: ' + req.user._id });
+    }
+});
+
+// Add an aircraft to favourites list
+router.post('/list', async (req, res) => {
+    const { aircraftId } = req.body;
+    if (!aircraftId) {
+        return res.status(400).json({ code: 400, msg: 'Aircraft ID is required!' });
+    }
+
+    const aircraft = await Aircraft.findOne({ _id: aircraftId, userId: req.user._id }); // can't fetch other users' aircraft
+    if (!aircraft) {
+        return res.status(404).json({ code: 404, msg: 'Aircraft not found with ID: ' + aircraftId });
+    }
+
+    const user = await User.findByIdAndUpdate(
+            req.user._id,
+            { $addToSet: { favourites: aircraft._id } }, // storing the document reference, not the document
+            { returnDocument: 'after' }
+        ).populate('favourites');
+
+    res.status(201).json(user.favourites);
 });
 
 // Get a single aircraft by ID for the logged-in user

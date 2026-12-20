@@ -6,7 +6,8 @@ const Schema = mongoose.Schema;
 
 const UserSchema = new Schema({
   username: { type: String, unique: true, required: true},
-  password: {type: String, required: true }
+  password: {type: String, required: true },
+  favourites: [{ type: Schema.Types.ObjectId, ref: 'Aircraft' }] // adding favourites functionality 
 });
 
 UserSchema.methods.comparePassword = async function (passw) { 
@@ -31,6 +32,5 @@ UserSchema.pre('save', async function() {
   } 
   
 });
-
 
 export default mongoose.model('User', UserSchema);
