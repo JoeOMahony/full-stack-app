@@ -1,6 +1,7 @@
 import { useState, createContext } from "react";
 import { login, signup } from "../api/aeroview-api";
 import { useQueryClient } from "@tanstack/react-query";
+import { useEffect, useCallback } from "react";
 
 export const AuthContext = createContext(null); //eslint-disable-line
 
@@ -12,9 +13,13 @@ const AuthContextProvider = (props) => {
   const [userName, setUserName] = useState(existingUserName);
   const queryClient = useQueryClient();
 
+  // const ONE_HOUR_IN_MS = 5 * 1000; // TESTING ONLY
+  const ONE_HOUR_IN_MS = 60 * 60 * 1000;
+
   //Function to put JWT token in local storage.
   const setToken = (data) => {
     localStorage.setItem("token", data);
+    localStorage.setItem("tokenExpiry", Date.now() + ONE_HOUR_IN_MS); // Save a one-hour expiry for auto logout
     setAuthToken(data);
   }
 
@@ -40,14 +45,26 @@ const AuthContextProvider = (props) => {
     return result;
   };
 
-  const signout = () => { // remove token from local storage on log out
+  const signout = useCallback(() => { // remove token from local storage on log out
     localStorage.removeItem("token");
     localStorage.removeItem("userName");
+    localStorage.removeItem("tokenExpiry"); // remove expiry on logout
     setAuthToken(null);
     setUserName("");
     queryClient.clear(); // Clear the query cache when signing out 
     setTimeout(() => setIsAuthenticated(false), 100);
-  }
+  }, [queryClient]);
+
+  // Auto logout when the token expires
+  useEffect(() => {
+    if (!authToken) {
+      return;
+    }
+
+    const remainingMs = Number(localStorage.getItem("tokenExpiry")) - Date.now();
+    const timer = setTimeout(signout, Math.max(0, remainingMs));
+    return () => clearTimeout(timer); // React needs to call this later on, not on refresh (why it's a function)
+  }, [authToken, signout]);
 
   return (
     <AuthContext.Provider
