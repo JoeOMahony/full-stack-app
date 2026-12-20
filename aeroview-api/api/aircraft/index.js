@@ -44,6 +44,23 @@ router.post('/list', async (req, res) => {
     res.status(201).json(user.favourites);
 });
 
+// Delete an aircraft from favourites list
+router.delete('/list/:aircraftId', async (req, res) => {
+    const { aircraftId } = req.params;
+
+    const user = await User.findByIdAndUpdate(
+        req.user._id,
+        { $pull: { favourites: aircraftId } },
+        { returnDocument: 'after' }
+    ).populate('favourites');
+
+    if (user) {
+        res.status(200).json(user.favourites);
+    } else {
+        res.status(404).json({ code: 404, msg: 'User not found for ID: ' + req.user._id });
+    }
+});
+
 // Get a single aircraft by ID for the logged-in user
 router.get('/:id', async (req, res) => {
     const aircraft = await Aircraft.findOne({ _id: req.params.id, userId: req.user._id }); // Users can only see their own aircraft
