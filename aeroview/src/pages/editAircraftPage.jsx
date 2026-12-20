@@ -9,38 +9,32 @@ import { getAircraftById, updateAircraft } from '../api/aeroview-api';
 import { useEffect } from 'react';
 import CircularProgress from '@mui/material/CircularProgress';
 import Alert from '@mui/material/Alert';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 // based on AddAircraftPage
 function EditAircraftPage() {
-    const [error, setError] = useState(null);
-    const [submitting, setSubmitting] = useState(false);
-    const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
+    const [submitError, setSubmitError] = useState(null);
+    const [submitting, setSubmitting] = useState(false);
+    const queryClient = useQueryClient();
 
-    const [aircraft, setAircraft] = useState(null);
+    // const [aircraft, setAircraft] = useState(null);
     const { id } = useParams();
 
-    useEffect(() => {
-        getAircraftById(id)
-            .then((data) => {
-                setAircraft(data);
-            })
-            .catch((err) => {
-                setError(err.message);
-            })
-            .finally(() => {
-                setLoading(false);
-            });
-    }, [id]);
+    const { data: aircraft, error, isPending, isError } = useQuery({
+        queryKey: ['aircraft', id],
+        queryFn: () => getAircraftById(id),
+    });
 
     const handleSubmit = async (vals) => {
         try {
-            setError(null);
+            setSubmitError(null);
             setSubmitting(true);
             await updateAircraft({ ...vals, _id: id });
+            await queryClient.invalidateQueries({ queryKey: ['aircraft'] });  // Invalidate query to refresh the data
             navigate('/aircraft');
         } catch (err) {
-            setError(err.message);
+            setSubmitError(err.message);
         } finally {
             setSubmitting(false);
         }
@@ -55,19 +49,20 @@ function EditAircraftPage() {
                 Edit Aircraft
             </Typography>
             {/* loading ternary stops the page from rendering AircraftForm before the data has finished loading */}
-            {loading ? (
+            {isPending ? (
                 <Box sx={{
                     display: "flex", justifyContent: "center", my: 4
                 }}>
                     <CircularProgress />
                 </Box>
-            ) : !aircraft ? (
-                <Alert severity="error">{error || 'Unable to find Aircraft'}</Alert>
+            ) : !aircraft || isError ? (
+                <Alert severity="error">{error?.message || 'Unable to find Aircraft'}</Alert>
             ) : (
                 <AircraftForm
+                    key={aircraft.updatedAt} // forces re-render when data changes
                     initialData={aircraft}
                     onSubmit={handleSubmit}
-                    error={error}
+                    error={submitError}
                     submitting={submitting}
                     submitLabel="Save Changes"
                 />
