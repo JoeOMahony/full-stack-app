@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import Box from '@mui/material/Box';
 import imageAerLingus from '../assets/images/aer-lingus-ei-nsa.jpg';
-import useQueryClient from '@tanstack/react-query';
+import { useQueryClient } from '@tanstack/react-query';
 
 function AddAircraftPage() {
     const [error, setError] = useState(null);
