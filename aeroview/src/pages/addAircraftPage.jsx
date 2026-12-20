@@ -6,17 +6,21 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import Box from '@mui/material/Box';
 import imageAerLingus from '../assets/images/aer-lingus-ei-nsa.jpg';
+import useQueryClient from '@tanstack/react-query';
 
 function AddAircraftPage() {
     const [error, setError] = useState(null);
     const [submitting, setSubmitting] = useState(false);
     const navigate = useNavigate();
+    const queryClient = useQueryClient();
 
+    
     const handleSubmit = async (vals) => {
         try {
             setError(null);
             setSubmitting(true);
             await addAircraft(vals);
+            await queryClient.invalidateQueries({ queryKey: ['aircraft'] });  // Invalidate cache after adding an aircraft
             navigate('/aircraft');
         } catch (err) {
             setError(err.message);

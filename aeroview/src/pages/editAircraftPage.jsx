@@ -6,7 +6,6 @@ import { useNavigate } from 'react-router';
 import Box from '@mui/material/Box';
 import { useParams } from 'react-router';
 import { getAircraftById, updateAircraft } from '../api/aeroview-api';
-import { useEffect } from 'react';
 import CircularProgress from '@mui/material/CircularProgress';
 import Alert from '@mui/material/Alert';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -18,6 +17,7 @@ function EditAircraftPage() {
     const [submitting, setSubmitting] = useState(false);
     const queryClient = useQueryClient();
 
+    
     // const [aircraft, setAircraft] = useState(null);
     const { id } = useParams();
 
