@@ -11,6 +11,7 @@ import Box from '@mui/material/Box';
 import imageDublinRunway from '../assets/images/dublin-north-runway.jpg';
 import Button from '@mui/material/Button';
 import { Link } from 'react-router';
+import AddToFavouritesIcon from '../components/cardIcons/AddToFavourites';
 
 
 function AircraftPage() {
@@ -29,6 +30,7 @@ function AircraftPage() {
       // Only update the state to remove the aircraft if the API says the delete was successful
       await deleteAircraft(id); // intentional block
       queryClient.invalidateQueries({ queryKey: ['aircraft'] });
+      queryClient.invalidateQueries({ queryKey: ['favourites'] }); // Invalidate favourites in case the deleted aircraft was in there
     } catch (err) {
       setDeleteError(err.message);
     }
@@ -91,6 +93,7 @@ function AircraftPage() {
               airline={aircraft.airline}
               yearOfManufacture={aircraft.yearOfManufacture}
               deleteAircraft={() => deleteHandler(aircraft._id)}
+              action={<AddToFavouritesIcon aircraftId={aircraft._id} />}
             />
           ))}
         </Grid>
