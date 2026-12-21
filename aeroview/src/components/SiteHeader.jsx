@@ -8,7 +8,7 @@ const Header = () => {
   const navigate = useNavigate();
 
   return (
-    <AppBar position="static" elevation={0} sx={{ bgcolor: "primary.main", mb: '1em'}}>
+    <AppBar position="static" elevation={0} sx={{ bgcolor: "primary.main", mb: '1em' }}>
       <Toolbar sx={{ justifyContent: "space-between" }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 3 }}>
           <Typography
@@ -25,6 +25,9 @@ const Header = () => {
               <>
                 <Button color="inherit" component={Link} to="/aircraft">
                   My Aircraft
+                </Button>
+                <Button color="inherit" component={Link} to="/aircraft/favourites">
+                  Favourites
                 </Button>
                 <Button color="inherit" component={Link} to="/aircraft/add">
                   Add Aircraft
