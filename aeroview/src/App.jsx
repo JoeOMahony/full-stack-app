@@ -13,6 +13,7 @@ import CssBaseline from '@mui/material/CssBaseline';
 import AddAircraftPage from "./pages/addAircraftPage";
 import EditAircraftPage from "./pages/editAircraftPage";
 import FavouritesContextProvider from "./contexts/favouritesContext";
+import FavouriteAircraftPage from "./pages/favouriteAircraftPage";
 import './App.css';
 
 const App = () => {
@@ -30,6 +31,7 @@ const App = () => {
               <Route path="/profile" element={< ProfilePage />} />
               <Route element={<ProtectedRoutes />}>
                 <Route path="/aircraft" element={< AircraftPage />} />
+                <Route path="/aircraft/favourites" element={< FavouriteAircraftPage />} />
                 <Route path="/aircraft/add" element={< AddAircraftPage />} />
                 <Route path="/aircraft/edit/:id" element={< EditAircraftPage />} />
               </Route>
