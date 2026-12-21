@@ -16,7 +16,6 @@ function EditAircraftPage() {
     const [submitError, setSubmitError] = useState(null);
     const [submitting, setSubmitting] = useState(false);
     const queryClient = useQueryClient();
-
     
     // const [aircraft, setAircraft] = useState(null);
     const { id } = useParams();
@@ -32,6 +31,7 @@ function EditAircraftPage() {
             setSubmitting(true);
             await updateAircraft({ ...vals, _id: id });
             await queryClient.invalidateQueries({ queryKey: ['aircraft'] });  // Invalidate query to refresh the data
+            await queryClient.invalidateQueries({ queryKey: ['favourites'] }); // Invalidate the favourites cache so that any changes show up immediately in the favourites page
             navigate('/aircraft');
         } catch (err) {
             setSubmitError(err.message);
