@@ -12,7 +12,7 @@ import myTheme from './theme';
 import CssBaseline from '@mui/material/CssBaseline';
 import AddAircraftPage from "./pages/addAircraftPage";
 import EditAircraftPage from "./pages/editAircraftPage";
-
+import FavouritesContextProvider from "./contexts/favouritesContext";
 import './App.css';
 
 const App = () => {
@@ -21,19 +21,21 @@ const App = () => {
       <CssBaseline />
       <BrowserRouter>
         <AuthContextProvider>
-          <Header />
-          <Routes>
-            <Route path="/" element={< StartPage />} />
-            <Route path="/login" element={< LoginPage />} />
-            <Route path="/signup" element={< SignupPage />} />
-            <Route path="/profile" element={< ProfilePage />} />
-            <Route element={<ProtectedRoutes />}>
-              <Route path="/aircraft" element={< AircraftPage />} />
-              <Route path="/aircraft/add" element={< AddAircraftPage />} />
-              <Route path="/aircraft/edit/:id" element={< EditAircraftPage />} />
-            </Route>
-            <Route path="*" element={<Navigate to="/" />} />
-          </Routes>
+          <FavouritesContextProvider>
+            <Header />
+            <Routes>
+              <Route path="/" element={< StartPage />} />
+              <Route path="/login" element={< LoginPage />} />
+              <Route path="/signup" element={< SignupPage />} />
+              <Route path="/profile" element={< ProfilePage />} />
+              <Route element={<ProtectedRoutes />}>
+                <Route path="/aircraft" element={< AircraftPage />} />
+                <Route path="/aircraft/add" element={< AddAircraftPage />} />
+                <Route path="/aircraft/edit/:id" element={< EditAircraftPage />} />
+              </Route>
+              <Route path="*" element={<Navigate to="/" />} />
+            </Routes>
+          </FavouritesContextProvider>
         </AuthContextProvider>
       </BrowserRouter>
     </ThemeProvider>
