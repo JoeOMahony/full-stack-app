@@ -8,8 +8,15 @@ import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
 import { Link } from 'react-router';
+import { useContext } from 'react';
+import Avatar from '@mui/material/Avatar';
+import FavoriteIcon from '@mui/icons-material/Favorite';
+import { FavouritesContext } from '../contexts/favouritesContext';
 
 const Aircraft = (props) => {
+    // favourites check
+    const { isFavourite } = useContext(FavouritesContext);
+    const favourite = isFavourite(props.id);
 
     return (
         <Grid
@@ -26,6 +33,13 @@ const Aircraft = (props) => {
                 }}
             >
                 <CardHeader
+                    avatar={
+                        favourite ? (
+                            <Avatar sx={{ backgroundColor: 'error.main' }}> 
+                                <FavoriteIcon />
+                            </Avatar>
+                        ) : null
+                    }
                     title={
                         <Typography
                             variant="h5"
@@ -110,18 +124,21 @@ const Aircraft = (props) => {
                         sx={{ backgroundColor: "#efeded", color: "black" }}
                         component={Link}
                         to={`/aircraft/edit/${props.id}`} // navigate to editAircraftPage on that aircraft's id
-                        // onClick={props.deleteAircraft}
+                    // onClick={props.deleteAircraft}
                     >
                         Edit
                     </Button>
-                    <Button
-                        variant="contained"
-                        size="small"
-                        color="error"
-                        onClick={props.deleteAircraft}
-                    >
-                        Delete
-                    </Button>
+                    {props.action}
+                    {props.deleteAircraft && (
+                        <Button
+                            variant="contained"
+                            size="small"
+                            color="error"
+                            onClick={props.deleteAircraft}
+                        >
+                            Delete
+                        </Button>
+                    )}
                 </CardActions>
             </Card>
         </Grid>
