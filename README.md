@@ -8,8 +8,12 @@
 **Course:** B.Sc. in Software Systems Development    
 **Term:** Year 4 Semester 1    
 ## Details
+### Requirements
+- Node.js: 20.19 or later in version 20, or 22.12 and above.
+- Docker with Compose v2 or later ([Docker Desktop](https://www.docker.com/products/docker-desktop/) includes both).
+- Free ports: 27017 (MongoDB), 8080 (API) and 5173 (React app).
 ### Set-Up
-1. From root, run `docker compose up -d` to start MongoDB. Do this *before* starting the API.
+1. **Before starting the API**, run `docker compose up -d` from the root directory to bring MongoDB up (`-d` is an optional *detached* flag which prevents capturing your terminal).
 2. Change directory to `aeroview-api/` and run `npm install`.
 3. Add a `.env` file to `aeroview-api/` as:
 ```
@@ -22,6 +26,10 @@ NODE_ENV=development
 5. Change directory to `aeroview/` and run `npm install`, then `npm run dev`.
 6. Sign-up for an account or log-in with the seeded sample below.
 #### Sample Account
-The API creates a sample user, Joe, with ten aircraft on start-up with the following log-in details:
+The API creates a sample user, Joe, with ten aircraft the first time it starts with the following log-in details:
 - **Username:** `Joe`
 - **Password:** `Password123!`
+### Tear Down
+1. Press `Ctrl + C` in both terminals to stop the React app and the API.
+2. From the root directory, run `docker compose down` to stop and remove the MongoDB container. Your data is kept for next time.
+3. To delete the aircraft data as well, run `docker compose down -v` instead. This removes every account and aircraft. The seeder data will still be added again the next time the API starts.
