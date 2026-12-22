@@ -8,6 +8,8 @@
 **Course:** B.Sc. in Software Systems Development    
 **Term:** Year 4 Semester 1    
 ## Details
+### YouTube Video Demonstration
+**Link:** [PLACEHOLDER](google.ie)
 ### Requirements
 - Node.js: 20.19 or later in version 20, or 22.12 and above.
 - Docker with Compose v2 or later ([Docker Desktop](https://www.docker.com/products/docker-desktop/) includes both).
@@ -33,3 +35,19 @@ The API creates a sample user, Joe, with ten aircraft the first time it starts w
 1. Press `Ctrl + C` in both terminals to stop the React app and the API.
 2. From the root directory, run `docker compose down` to stop and remove the MongoDB container. Your data is kept for next time.
 3. To delete the aircraft data as well, run `docker compose down -v` instead. This removes every account and aircraft. The seeder data will still be added again the next time the API starts.
+### API Endpoints
+Everything under `/api/aircraft` needs a token (`Authorization: BEARER <token>`) and only works with the logged-in user's own aircraft.
+ 
+| Method | Endpoint | Description | Success |
+| --- | --- | --- | --- |
+| `POST` | `/api/users?action=register` | Sign-up and get a one hour token | `201` |
+| `POST` | `/api/users` | Log-in and get a one hour token | `200` |
+| `GET` | `/api/aircraft` | Get all of the user's aircraft | `200` |
+| `GET` | `/api/aircraft/:id` | Get one aircraft | `200` |
+| `POST` | `/api/aircraft` | Add an aircraft | `201` |
+| `PUT` | `/api/aircraft/:id` | Update an aircraft | `200` |
+| `DELETE` | `/api/aircraft/:id` | Delete an aircraft and remove it from favourites | `204` |
+| `GET` | `/api/aircraft/list` | Get the user's favourites | `200` |
+| `POST` | `/api/aircraft/list` | Add a favourite (`{ aircraftId }`) | `201` |
+| `PUT` | `/api/aircraft/list` | Replace the favourites list, or clear it with an empty array | `200` |
+| `DELETE` | `/api/aircraft/list/:aircraftId` | Remove a favourite | `200` |
