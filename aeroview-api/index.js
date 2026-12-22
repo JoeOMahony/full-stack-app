@@ -8,7 +8,7 @@ import './db';
 
 dotenv.config();
 
-const errHandler = (err, req, res) => {
+const errHandler = (err, req, res, next) => { // eslint-disable-line no-unused-vars
   /* if the error in development then send stack trace to display whole error,
   if it's in production then just send error message  */
   if (err.name === 'ValidationError' || err.name === 'CastError') {
