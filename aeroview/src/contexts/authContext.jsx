@@ -9,7 +9,7 @@ const AuthContextProvider = (props) => {
   const existingToken = localStorage.getItem("token");
   const existingUserName = localStorage.getItem("userName") || ""; // locally stored to allow users to stay logged in after refreshing
   const [isAuthenticated, setIsAuthenticated] = useState(Boolean(existingToken)); // User may already be logged-in on refresh
-  const [authToken, setAuthToken] = useState(existingToken); //eslint-disable-line
+  const [authToken, setAuthToken] = useState(existingToken);
   const [userName, setUserName] = useState(existingUserName);
   const queryClient = useQueryClient();
 

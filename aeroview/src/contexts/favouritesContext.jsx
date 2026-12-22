@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { createContext, useContext } from "react";
+import { useContext } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AuthContext } from "./authContext";
 import { getFavourites, addFavourite, removeFavourite, updateFavourites } from "../api/aeroview-api";
