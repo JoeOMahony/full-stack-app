@@ -8,8 +8,10 @@
 **Course:** B.Sc. in Software Systems Development    
 **Term:** Year 4 Semester 1    
 ## Details
+### About 
+AeroView is a full-stack MERN app for logging spotted aircraft. Users sign up or log in with JWT authentication to view, add, edit, and delete their own aircraft records (such as registration number, airline, model, operator category, date spotted, and notes). It uses a MUI frontend, React Query for API requests, and a per-user favourites list stored in MongoDB.
 ### YouTube Video Demonstration
-**Link:** [PLACEHOLDER](google.ie)
+**Link:** [YouTube](https://www.youtube.com/watch?v=BvRSBSBRHAI)
 ### Requirements
 - Node.js: 20.19 or later in version 20, or 22.12 and above.
 - Docker with Compose v2 or later ([Docker Desktop](https://www.docker.com/products/docker-desktop/) includes both).
@@ -49,5 +51,5 @@ Everything under `/api/aircraft` needs a token (`Authorization: BEARER <token>`)
 | `DELETE` | `/api/aircraft/:id` | Delete an aircraft and remove it from favourites | `204` |
 | `GET` | `/api/aircraft/list` | Get the user's favourites | `200` |
 | `POST` | `/api/aircraft/list` | Add a favourite (`{ aircraftId }`) | `201` |
-| `PUT` | `/api/aircraft/list` | Replace the favourites list, or clear it with an empty array | `200` |
+| `PUT` | `/api/aircraft/list` | Replace the favourites list (`{ aircraftIds }`) , or clear it with an empty array | `200` |
 | `DELETE` | `/api/aircraft/list/:aircraftId` | Remove a favourite | `200` |
